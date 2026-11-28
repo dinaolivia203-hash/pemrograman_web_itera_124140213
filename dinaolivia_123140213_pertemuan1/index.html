@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KasirKita — Mini POS Kantin Kampus</title>
+  <meta name="description" content="Aplikasi kasir dan keranjang belanja sederhana untuk kantin kampus. Dilengkapi validasi form, kalkulator diskon & kembalian, serta penyimpanan localStorage." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#form-barang">Lewati ke form input</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🧾</span>
+      <div>
+        <h1>KasirKita <span class="brand-tag">Mini POS</span></h1>
+        <p class="brand-sub">Kantin &amp; Toko Kampus · Praktikum Pertemuan 1</p>
+      </div>
+    </div>
+    <span class="pill">HTML · CSS · JavaScript</span>
+  </header>
+
+  <main class="layout">
+    <!-- ================= FORM INPUT BARANG ================= -->
+    <section class="card form-card" aria-labelledby="judul-form">
+      <div class="card-head">
+        <h2 id="judul-form">Tambah Barang</h2>
+        <p class="card-sub">Isi data barang yang dibeli pelanggan.</p>
+      </div>
+
+      <form id="form-barang" novalidate autocomplete="off">
+        <div class="field" id="field-nama">
+          <label for="nama-barang">Nama Barang <span class="req">*</span></label>
+          <input
+            type="text"
+            id="nama-barang"
+            name="nama"
+            placeholder="Contoh: Buku Tulis"
+            maxlength="60"
+            aria-describedby="error-nama"
+          />
+          <p class="field-error" id="error-nama" role="alert"></p>
+        </div>
+
+        <div class="field" id="field-harga">
+          <label for="harga-satuan">Harga Satuan <span class="req">*</span></label>
+          <div class="input-prefix">
+            <span aria-hidden="true">Rp</span>
+            <input
+              type="text"
+              id="harga-satuan"
+              name="harga"
+              inputmode="numeric"
+              placeholder="5000"
+              aria-describedby="error-harga"
+            />
+          </div>
+          <p class="field-error" id="error-harga" role="alert"></p>
+        </div>
+
+        <div class="field" id="field-qty">
+          <label for="qty-barang">Jumlah / Qty <span class="req">*</span></label>
+          <input
+            type="text"
+            id="qty-barang"
+            name="qty"
+            inputmode="numeric"
+            placeholder="1"
+            aria-describedby="error-qty"
+          />
+          <p class="field-error" id="error-qty" role="alert"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <span aria-hidden="true">＋</span> Tambah ke Keranjang
+        </button>
+      </form>
+
+      <p class="hint">
+        Aturan validasi: nama minimal 3 karakter, harga minimal Rp 500, dan qty minimal 1.
+      </p>
+    </section>
+
+    <!-- ================= KERANJANG BELANJA ================= -->
+    <section class="card cart-card" aria-labelledby="judul-keranjang">
+      <div class="card-head card-head-row">
+        <div>
+          <h2 id="judul-keranjang">
+            Keranjang Belanja
+            <span class="count-badge" id="cart-count" title="Jumlah jenis barang">0</span>
+          </h2>
+          <p class="card-sub">Data tersimpan otomatis di localStorage browser.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-hapus-semua">Kosongkan</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table cart-table">
+          <caption class="sr-only">Daftar barang di keranjang belanja</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-no">No</th>
+              <th scope="col">Nama Barang</th>
+              <th scope="col" class="num">Harga Satuan</th>
+              <th scope="col" class="num">Qty</th>
+              <th scope="col" class="num">Subtotal</th>
+              <th scope="col" class="col-aksi">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="cart-body">
+            <!-- baris diisi oleh script.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <!-- Kode promo -->
+        <form id="form-promo" class="promo" novalidate autocomplete="off">
+          <div class="field field-inline" id="field-promo">
+            <label for="kode-promo">Kode Promo</label>
+            <div class="inline-row">
+              <input
+                type="text"
+                id="kode-promo"
+                placeholder="HEMAT10"
+                maxlength="12"
+                aria-describedby="error-promo promo-info"
+              />
+              <button type="submit" class="btn btn-ghost">Terapkan</button>
+            </div>
+            <p class="field-error" id="error-promo" role="alert"></p>
+          </div>
+          <p class="hint" id="promo-info">
+            Diskon otomatis 10% untuk total minimal Rp 50.000, atau gunakan kode <strong>HEMAT10</strong>.
+          </p>
+        </form>
+
+        <!-- Ringkasan perhitungan -->
+        <div class="summary" aria-live="polite">
+          <div class="summary-row">
+            <span>Total Belanja</span>
+            <span id="total-belanja">Rp 0</span>
+          </div>
+          <div class="summary-row">
+            <span>
+              Diskon
+              <span class="badge badge-muted" id="diskon-label">0%</span>
+            </span>
+            <span class="text-danger" id="nominal-diskon">− Rp 0</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total Akhir</span>
+            <strong id="total-akhir">Rp 0</strong>
+          </div>
+        </div>
+
+        <!-- Pembayaran & kembalian -->
+        <div class="payment">
+          <div class="field" id="field-bayar">
+            <label for="uang-bayar">Uang Bayar</label>
+            <div class="input-prefix">
+              <span aria-hidden="true">Rp</span>
+              <input
+                type="text"
+                id="uang-bayar"
+                inputmode="numeric"
+                placeholder="0"
+                aria-describedby="error-bayar"
+              />
+            </div>
+            <p class="field-error" id="error-bayar" role="alert"></p>
+          </div>
+
+          <div class="quick-pay" role="group" aria-label="Nominal cepat">
+            <button type="button" class="chip" data-nominal="pas">Uang Pas</button>
+            <button type="button" class="chip" data-nominal="20000">Rp 20.000</button>
+            <button type="button" class="chip" data-nominal="50000">Rp 50.000</button>
+            <button type="button" class="chip" data-nominal="100000">Rp 100.000</button>
+          </div>
+
+          <div class="change-box" id="change-box">
+            <span>Kembalian</span>
+            <strong id="kembalian">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-selesaikan">
+            ✅ Selesaikan &amp; Simpan
+          </button>
+          <button type="button" class="btn btn-danger" id="btn-reset">
+            🔄 Transaksi Baru
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RIWAYAT TRANSAKSI ================= -->
+  <section class="card history-card" aria-labelledby="judul-riwayat">
+    <div class="card-head card-head-row">
+      <div>
+        <h2 id="judul-riwayat">Riwayat Transaksi</h2>
+        <p class="card-sub">Transaksi yang sudah diselesaikan, tersimpan di localStorage.</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-hapus-riwayat">
+        Hapus Riwayat
+      </button>
+    </div>
+
+    <p class="empty" id="history-empty">Belum ada transaksi tersimpan.</p>
+
+    <div class="table-wrap">
+      <table class="data-table history-table">
+        <caption class="sr-only">Riwayat transaksi yang tersimpan</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-no">No</th>
+            <th scope="col">Waktu</th>
+            <th scope="col">Rincian Barang</th>
+            <th scope="col" class="num">Total Akhir</th>
+            <th scope="col" class="num">Bayar</th>
+            <th scope="col" class="num">Kembalian</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>KasirKita · Tugas Praktikum Pemrograman Web · Dina Olivia (123140213)</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

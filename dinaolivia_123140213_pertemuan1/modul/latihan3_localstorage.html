@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan 3 — localStorage</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: #f3f5fb; color: #1b2138; padding: 32px 16px; }
+    .box { max-width: 460px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 10px 30px rgba(27,33,56,.08); }
+    h1 { font-size: 1.15rem; margin: 0 0 4px; }
+    p.sub { margin: 0 0 18px; font-size: .84rem; color: #6b7490; }
+    .row { display: flex; gap: 8px; }
+    input { flex: 1; padding: 10px 12px; font: inherit; border: 1.5px solid #cdd4e6; border-radius: 9px; }
+    input:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 4px rgba(79,70,229,.12); }
+    button { padding: 10px 14px; font: inherit; font-weight: 600; color: #fff; background: #4f46e5; border: 0; border-radius: 9px; cursor: pointer; }
+    button.hapus { color: #d92d4b; background: #fdecef; }
+    ul { list-style: none; padding: 0; margin: 16px 0 0; }
+    li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 8px; font-size: .88rem; background: #fafbff; border: 1px solid #e2e6f0; border-radius: 9px; }
+    li button { padding: 4px 9px; font-size: .75rem; color: #d92d4b; background: #fdecef; }
+    .kosong { font-size: .84rem; color: #8a93ab; margin-top: 16px; }
+    code { font-size: .78rem; color: #3f37c9; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Latihan 3 — localStorage</h1>
+    <p class="sub">Materi: JSON.stringify(), JSON.parse(), dan data persisten.</p>
+
+    <div class="row">
+      <input type="text" id="input" placeholder="Tulis catatan..." />
+      <button id="btn-tambah">Tambah</button>
+    </div>
+
+    <ul id="daftar"></ul>
+    <p class="kosong" id="kosong">Belum ada catatan.</p>
+
+    <p class="sub" style="margin-top: 18px">
+      Buka DevTools → Application → Local Storage untuk melihat key <code>latihan:catatan</code>.
+    </p>
+  </div>
+
+  <script>
+    const KEY = 'latihan:catatan';
+    let catatan = [];
+
+    function muat() {
+      try {
+        catatan = JSON.parse(localStorage.getItem(KEY)) || [];
+      } catch (e) {
+        catatan = [];
+      }
+      if (!Array.isArray(catatan)) catatan = [];
+    }
+
+    function simpan() {
+      localStorage.setItem(KEY, JSON.stringify(catatan));
+    }
+
+    function render() {
+      const daftar = document.getElementById('daftar');
+      daftar.innerHTML = '';
+
+      catatan.forEach(function (teks, indeks) {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = teks;
+
+        const tombol = document.createElement('button');
+        tombol.textContent = 'Hapus';
+        tombol.addEventListener('click', function () {
+          catatan.splice(indeks, 1);
+          simpan();
+          render();
+        });
+
+        li.append(span, tombol);
+        daftar.appendChild(li);
+      });
+
+      document.getElementById('kosong').style.display = catatan.length ? 'none' : 'block';
+    }
+
+    document.getElementById('btn-tambah').addEventListener('click', function () {
+      const input = document.getElementById('input');
+      const teks = input.value.trim();
+      if (!teks) return;
+
+      catatan.push(teks);
+      simpan();
+      render();
+      input.value = '';
+      input.focus();
+    });
+
+    muat();
+    render();
+  </script>
+</body>
+</html>
