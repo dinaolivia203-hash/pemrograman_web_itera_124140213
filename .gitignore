@@ -1,0 +1,6 @@
+# Tooling portabel lokal (Node.js portable, dsb.) — jangan di-commit
+.tools/
+
+# Dependensi & hasil build (sebagai pengaman tambahan)
+**/node_modules/
+**/dist/

@@ -1,0 +1,247 @@
+.book-filter {
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 253, 247, 0.88);
+  box-shadow: var(--shadow-sm);
+}
+
+.book-filter__search-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.search-field__icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-field__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 2.75rem 0 2.8rem;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--cream);
+  color: var(--ink);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+
+.search-field__input::placeholder {
+  color: #929a93;
+}
+
+.search-field__input:focus {
+  border-color: var(--forest);
+  outline: none;
+  background: var(--paper);
+  box-shadow: 0 0 0 4px rgba(36, 80, 60, 0.09);
+}
+
+.search-field__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-field__clear {
+  position: absolute;
+  right: 0.7rem;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream-deep);
+  color: var(--muted-strong);
+  cursor: pointer;
+}
+
+.search-field__clear:hover {
+  background: var(--sage-soft);
+  color: var(--forest);
+}
+
+.sort-field {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+}
+
+.sort-field > label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.sort-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sort-field select {
+  height: 48px;
+  padding: 0 2.15rem 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  appearance: none;
+}
+
+.sort-field select:focus {
+  border-color: var(--forest);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(36, 80, 60, 0.09);
+}
+
+.sort-field__control .icon {
+  position: absolute;
+  right: 0.7rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.book-filter__bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.3rem 0.1rem;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.filter-tab:hover {
+  background: var(--cream);
+}
+
+.filter-tab.is-active {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-tab__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.5;
+}
+
+.filter-tab--all .filter-tab__dot {
+  background: var(--ink);
+}
+
+.filter-tab--owned .filter-tab__dot {
+  background: var(--forest-light);
+}
+
+.filter-tab--reading .filter-tab__dot {
+  background: var(--apricot);
+}
+
+.filter-tab--wishlist .filter-tab__dot {
+  background: var(--terracotta);
+}
+
+.filter-tab.is-active .filter-tab__dot {
+  opacity: 1;
+}
+
+.filter-tab__count {
+  display: grid;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--cream-deep);
+  color: var(--muted-strong);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.filter-tab.is-active .filter-tab__count {
+  background: var(--sage-soft);
+  color: var(--forest);
+}
+
+.filter-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.71rem;
+}
+
+.filter-result strong {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .book-filter__search-row {
+    flex-direction: column;
+  }
+
+  .sort-field {
+    justify-content: space-between;
+  }
+
+  .sort-field__control {
+    flex: 1;
+  }
+
+  .sort-field select {
+    width: 100%;
+  }
+
+  .book-filter__bottom-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

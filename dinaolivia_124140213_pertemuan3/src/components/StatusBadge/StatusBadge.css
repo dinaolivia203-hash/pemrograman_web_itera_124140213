@@ -1,0 +1,48 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  width: fit-content;
+  padding: 0.32rem 0.58rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.status-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge--owned {
+  border-color: #c8d9c8;
+  background: var(--sage-soft);
+  color: #2c6348;
+}
+
+.status-badge--reading {
+  border-color: #efd0b2;
+  background: var(--apricot-soft);
+  color: #92521d;
+}
+
+.status-badge--wishlist {
+  border-color: #e7c0b3;
+  background: var(--terracotta-soft);
+  color: #963f28;
+}
+
+.status-badge--unknown {
+  border-color: var(--line);
+  background: var(--cream-deep);
+  color: var(--muted-strong);
+}
+
+.status-badge--compact {
+  padding: 0.25rem 0.48rem;
+  font-size: 0.65rem;
+}

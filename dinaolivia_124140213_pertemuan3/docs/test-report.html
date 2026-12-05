@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Testing Rak Buku</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        min-width: 1220px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 28px;
+        background:
+          radial-gradient(circle at 12% 0%, rgba(61, 116, 88, 0.22), transparent 24rem),
+          #0b1210;
+        color: #d7e2da;
+        font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+      }
+      .terminal {
+        width: 1220px;
+        overflow: hidden;
+        border: 1px solid #2a3c34;
+        border-radius: 14px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.42);
+      }
+      .terminal-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 15px;
+        border-bottom: 1px solid #26362f;
+        background: #16221d;
+      }
+      .dot { width: 11px; height: 11px; border-radius: 50%; }
+      .dot--red { background: #f06b62; }
+      .dot--yellow { background: #e6bd55; }
+      .dot--green { background: #62c98c; }
+      .terminal-title { margin-left: 8px; color: #8da498; font-size: 12px; }
+      .terminal-body {
+        padding: 24px 26px 28px;
+        background: rgba(7, 12, 10, 0.94);
+        font-size: 11.5px;
+        line-height: 1.65;
+      }
+      .prompt { color: #79b98a; }
+      .command { color: #f0f5f1; }
+      .muted { color: #7e9488; }
+      .pass { color: #7dd99b; }
+      .run { color: #d7e2da; }
+      .summary { color: #f2d38b; font-weight: 700; }
+      .summary-pass { color: #79e09c; }
+      .line { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .blank { height: 8px; }
+      .divider { margin: 14px 0; border-top: 1px solid #26362f; }
+    </style>
+  </head>
+  <body>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot dot--red"></span>
+        <span class="dot dot--yellow"></span>
+        <span class="dot dot--green"></span>
+        <span class="terminal-title">PowerShell — D:\PraktikumPaw\dinaolivia_124140213_pertemuan3</span>
+      </div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">PS D:\PraktikumPaw\dinaolivia_124140213_pertemuan3&gt;</span> <span class="command">npm run test:run</span></div>
+        <div class="line muted">&gt; dinaolivia-124140213-pertemuan3@0.0.0 test:run</div>
+        <div class="line muted">&gt; vitest run</div>
+        <div class="blank"></div>
+        <div class="line">RUN  v5.1.2 D:/PraktikumPaw/dinaolivia_124140213_pertemuan3</div>
+        <div class="blank"></div>
+        <div class="line pass"> ✓ src/hooks/useLocalStorage.test.js &gt; useLocalStorage &gt; menyimpan perubahan dan membacanya kembali saat hook dipasang ulang 48ms</div>
+        <div class="line pass"> ✓ src/hooks/useBookStats.test.js &gt; useBookStats &gt; menghitung total, status, penulis unik, dan bacaan terbaru 56ms</div>
+        <div class="line pass"> ✓ src/hooks/useBookStats.test.js &gt; useBookStats &gt; mengembalikan nilai nol dan tidak crash untuk data kosong 6ms</div>
+        <div class="line pass"> ✓ src/utils/bookStatus.test.js &gt; bookStatus &gt; mengembalikan metadata status yang sesuai 3ms</div>
+        <div class="line pass"> ✓ src/utils/bookStatus.test.js &gt; bookStatus &gt; memformat tanggal dengan aman 200ms</div>
+        <div class="line pass"> ✓ src/context/BookContext.test.jsx &gt; BookContext &gt; menambah buku dan mempertahankannya di localStorage setelah provider dipasang ulang 341ms</div>
+        <div class="line pass"> ✓ src/components/ConfirmDialog/ConfirmDialog.test.jsx &gt; ConfirmDialog &gt; tidak merender dialog saat open bernilai false 37ms</div>
+        <div class="line pass"> ✓ src/components/ConfirmDialog/ConfirmDialog.test.jsx &gt; ConfirmDialog &gt; fokus ke tombol batal, memanggil confirm, dan bisa ditutup dengan Escape 301ms</div>
+        <div class="line pass"> ✓ src/context/BookContext.test.jsx &gt; BookContext &gt; mengedit lalu menghapus buku melalui state context 124ms</div>
+        <div class="line pass"> ✓ src/components/BookFilter/BookFilter.test.jsx &gt; BookFilter &gt; meneruskan kata kunci pencarian, status, dan pilihan urutan ke parent 378ms</div>
+        <div class="line pass"> ✓ src/components/BookFilter/BookFilter.test.jsx &gt; BookFilter &gt; menampilkan jumlah tiap status dan jumlah hasil 53ms</div>
+        <div class="line pass"> ✓ src/components/BookForm/BookForm.test.jsx &gt; BookForm &gt; menampilkan pesan validasi dan fokus ke kolom pertama saat form kosong dikirim 408ms</div>
+        <div class="line pass"> ✓ src/components/BookForm/BookForm.test.jsx &gt; BookForm &gt; menampilkan error visual saat input judul tidak valid lalu menghapusnya setelah diperbaiki 56ms</div>
+        <div class="line pass"> ✓ src/components/BookList/BookList.test.jsx &gt; BookList &gt; merender kartu buku dan meneruskan aksi edit/hapus 429ms</div>
+        <div class="line pass"> ✓ src/components/BookList/BookList.test.jsx &gt; BookList &gt; menampilkan empty state khusus saat filter aktif tidak menemukan buku 58ms</div>
+        <div class="line pass"> ✓ src/components/BookList/BookList.test.jsx &gt; BookList &gt; menampilkan ajakan menambah buku saat rak masih kosong 46ms</div>
+        <div class="line pass"> ✓ src/components/BookForm/BookForm.test.jsx &gt; BookForm &gt; mengirim data yang sudah di-trim beserta status yang dipilih 164ms</div>
+        <div class="line pass"> ✓ src/components/BookForm/BookForm.test.jsx &gt; BookForm &gt; menolak tahun terbit yang bukan 4 digit 80ms</div>
+        <div class="line pass"> ✓ src/pages/Home/Home.test.jsx &gt; Home &gt; mencari buku berdasarkan penulis dan memfilter berdasarkan status 672ms</div>
+        <div class="line pass"> ✓ src/pages/Home/Home.test.jsx &gt; Home &gt; menampilkan dialog konfirmasi sebelum menghapus buku 196ms</div>
+        <div class="blank"></div>
+        <div class="line summary summary-pass"> Test Files  9 passed (9)</div>
+        <div class="line summary summary-pass">      Tests  20 passed (20)</div>
+        <div class="line">   Start at  00:03:24</div>
+        <div class="line">   Duration  4.34s (environment 63%, setup 16%, tests 12%, import 6%, transform 2%, worker 1%)</div>
+        <div class="divider"></div>
+        <div class="line"><span class="prompt">PS D:\PraktikumPaw\dinaolivia_124140213_pertemuan3&gt;</span> <span class="muted">_</span></div>
+      </div>
+    </div>
+  </body>
+</html>
