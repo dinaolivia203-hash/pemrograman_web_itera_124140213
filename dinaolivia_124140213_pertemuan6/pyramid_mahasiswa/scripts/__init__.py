@@ -1,0 +1,1 @@
+"""Paket skrip bantu aplikasi."""

@@ -4,3 +4,24 @@
 # Dependensi & hasil build (sebagai pengaman tambahan)
 **/node_modules/
 **/dist/
+
+# Virtual environment Python
+**/venv/
+**/.venv/
+**/env/
+**/ENV/
+
+# Cache Python
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/.pytest_cache/
+
+# Database lokal
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+
+# File rahasia lokal
+**/.env
+**/.env.*

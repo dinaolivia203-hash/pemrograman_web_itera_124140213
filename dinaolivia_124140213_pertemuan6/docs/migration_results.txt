@@ -1,0 +1,14 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261112_mahasiswa, create mahasiswa table
+INFO  [alembic.runtime.migration] Running upgrade 20261112_mahasiswa -> 20261112_matakuliah, create matakuliah table
+  
+=== alembic current ===  
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+20261112_matakuliah (head)
+  
+=== python -m pyramid_mahasiswa.scripts.initialize_db development.ini ===  
+[OK]   3 data mahasiswa ditambahkan.
+[OK]   3 data mata kuliah ditambahkan.
+[OK]   Inisialisasi database selesai.

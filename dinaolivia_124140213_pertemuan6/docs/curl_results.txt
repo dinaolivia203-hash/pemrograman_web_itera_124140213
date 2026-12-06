@@ -1,0 +1,142 @@
+========================================================================
+# GET daftar mahasiswa (200)
+REQUEST : GET http://localhost:6543/api/mahasiswa
+RESPONSE:
+{"status": "success", "total": 3, "data": [{"id": 1, "nama": "Dina Olivia", "nim": "124140213", "jurusan": "Teknik Informatika", "angkatan": 2024}, {"id": 2, "nama": "Rina Kusuma", "nim": "124140001", "jurusan": "Teknik Informatika", "angkatan": 2024}, {"id": 3, "nama": "Fajar Nugroho", "nim": "124140002", "jurusan": "Sistem Informasi", "angkatan": 2023}]}
+HTTP_STATUS:200
+
+========================================================================
+# GET detail mahasiswa id=1 (200)
+REQUEST : GET http://localhost:6543/api/mahasiswa/1
+RESPONSE:
+{"status": "success", "data": {"id": 1, "nama": "Dina Olivia", "nim": "124140213", "jurusan": "Teknik Informatika", "angkatan": 2024}}
+HTTP_STATUS:200
+
+========================================================================
+# GET detail mahasiswa id=999 (404)
+REQUEST : GET http://localhost:6543/api/mahasiswa/999
+RESPONSE:
+{"status":"error","message":"Data mahasiswa tidak ditemukan."}
+HTTP_STATUS:404
+
+========================================================================
+# POST mahasiswa valid (200)
+REQUEST : POST http://localhost:6543/api/mahasiswa
+PAYLOAD : {"nama":"Sari Wulandari","nim":"124140099","jurusan":"Teknik Informatika","angkatan":2024}
+RESPONSE:
+{"status":"success","message":"Data mahasiswa berhasil ditambahkan.","data":{"id":4,"nama":"Sari Wulandari","nim":"124140099","jurusan":"Teknik Informatika","angkatan":2024}}
+HTTP_STATUS:200
+
+========================================================================
+# POST mahasiswa tanpa nim (400)
+REQUEST : POST http://localhost:6543/api/mahasiswa
+PAYLOAD : {"nama":"Tanpa NIM","jurusan":"Teknik Informatika","angkatan":2024}
+RESPONSE:
+{"status":"error","message":"Field 'nim' wajib diisi."}
+HTTP_STATUS:400
+
+========================================================================
+# PUT mahasiswa id=4 (200)
+REQUEST : PUT http://localhost:6543/api/mahasiswa/4
+PAYLOAD : {"nama":"Sari Wulandari Putri","jurusan":"Sistem Informasi","angkatan":2023}
+RESPONSE:
+{"status": "success", "message": "Data mahasiswa berhasil diperbarui.", "data": {"id": 4, "nama": "Sari Wulandari Putri", "nim": "124140099", "jurusan": "Sistem Informasi", "angkatan": 2023}}
+HTTP_STATUS:200
+
+========================================================================
+# DELETE mahasiswa id=4 (200)
+REQUEST : DELETE http://localhost:6543/api/mahasiswa/4
+RESPONSE:
+{"status": "success", "message": "Data mahasiswa berhasil dihapus."}
+HTTP_STATUS:200
+
+========================================================================
+# DELETE mahasiswa id=4 lagi (404)
+REQUEST : DELETE http://localhost:6543/api/mahasiswa/4
+RESPONSE:
+{"status":"error","message":"Data mahasiswa tidak ditemukan."}
+HTTP_STATUS:404
+
+========================================================================
+# GET daftar matakuliah (200)
+REQUEST : GET http://localhost:6543/api/matakuliah
+RESPONSE:
+{"status": "success", "total": 3, "data": [{"id": 1, "kode_mk": "IF2110", "nama_mk": "Pemrograman Web", "sks": 3, "semester": 3}, {"id": 2, "kode_mk": "IF3140", "nama_mk": "Basis Data", "sks": 3, "semester": 5}, {"id": 3, "kode_mk": "IF2230", "nama_mk": "Sistem Operasi", "sks": 4, "semester": 4}]}
+HTTP_STATUS:200
+
+========================================================================
+# GET detail matakuliah id=1 (200)
+REQUEST : GET http://localhost:6543/api/matakuliah/1
+RESPONSE:
+{"status": "success", "data": {"id": 1, "kode_mk": "IF2110", "nama_mk": "Pemrograman Web", "sks": 3, "semester": 3}}
+HTTP_STATUS:200
+
+========================================================================
+# GET detail matakuliah id=999 (404)
+REQUEST : GET http://localhost:6543/api/matakuliah/999
+RESPONSE:
+{"status":"error","message":"Data mata kuliah tidak ditemukan."}
+HTTP_STATUS:404
+
+========================================================================
+# POST matakuliah valid (200)
+REQUEST : POST http://localhost:6543/api/matakuliah
+PAYLOAD : {"kode_mk":"IF4001","nama_mk":"Kecerdasan Buatan","sks":3,"semester":6}
+RESPONSE:
+{"status":"success","message":"Data mata kuliah berhasil ditambahkan.","data":{"id":4,"kode_mk":"IF4001","nama_mk":"Kecerdasan Buatan","sks":3,"semester":6}}
+HTTP_STATUS:200
+
+========================================================================
+# POST matakuliah tanpa kode_mk (400)
+REQUEST : POST http://localhost:6543/api/matakuliah
+PAYLOAD : {"nama_mk":"Tanpa Kode","sks":3,"semester":6}
+RESPONSE:
+{"status":"error","message":"Field 'kode_mk' wajib diisi."}
+HTTP_STATUS:400
+
+========================================================================
+# POST matakuliah sks negatif (400)
+REQUEST : POST http://localhost:6543/api/matakuliah
+PAYLOAD : {"kode_mk":"IF4002","nama_mk":"Sks Tidak Valid","sks":-2,"semester":6}
+RESPONSE:
+{"status":"error","message":"Field 'sks' harus lebih besar dari nol."}
+HTTP_STATUS:400
+
+========================================================================
+# POST matakuliah semester nol (400)
+REQUEST : POST http://localhost:6543/api/matakuliah
+PAYLOAD : {"kode_mk":"IF4003","nama_mk":"Semester Tidak Valid","sks":3,"semester":0}
+RESPONSE:
+{"status":"error","message":"Field 'semester' harus lebih besar dari nol."}
+HTTP_STATUS:400
+
+========================================================================
+# POST matakuliah kode duplikat (400)
+REQUEST : POST http://localhost:6543/api/matakuliah
+PAYLOAD : {"kode_mk":"IF2110","nama_mk":"Duplikat","sks":3,"semester":3}
+RESPONSE:
+{"status":"error","message":"Kode mata kuliah sudah terdaftar."}
+HTTP_STATUS:400
+
+========================================================================
+# PUT matakuliah id=4 (200)
+REQUEST : PUT http://localhost:6543/api/matakuliah/4
+PAYLOAD : {"nama_mk":"Kecerdasan Buatan Lanjut","sks":4,"semester":6}
+RESPONSE:
+{"status": "success", "message": "Data mata kuliah berhasil diperbarui.", "data": {"id": 4, "kode_mk": "IF4001", "nama_mk": "Kecerdasan Buatan Lanjut", "sks": 4, "semester": 6}}
+HTTP_STATUS:200
+
+========================================================================
+# DELETE matakuliah id=4 (200)
+REQUEST : DELETE http://localhost:6543/api/matakuliah/4
+RESPONSE:
+{"status": "success", "message": "Data mata kuliah berhasil dihapus."}
+HTTP_STATUS:200
+
+========================================================================
+# DELETE matakuliah id=4 lagi (404)
+REQUEST : DELETE http://localhost:6543/api/matakuliah/4
+RESPONSE:
+{"status":"error","message":"Data mata kuliah tidak ditemukan."}
+HTTP_STATUS:404
+

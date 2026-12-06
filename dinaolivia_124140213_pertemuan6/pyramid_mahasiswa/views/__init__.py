@@ -1,0 +1,1 @@
+"""Paket view controller aplikasi."""
