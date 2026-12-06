@@ -1,0 +1,120 @@
+============================================================================================================
+                                  SISTEM MANAJEMEN PERPUSTAKAAN SEDERHANA                                   
+============================================================================================================
+  Nama : Dina Olivia
+  NIM  : 124140213
+
+------------------------------------------------------------------------------------------------------------
+1. MENAMBAHKAN ITEM KE PERPUSTAKAAN
+------------------------------------------------------------------------------------------------------------
+  + B001 | Python untuk Pemula (Book)
+  + B002 | Algoritma dan Struktur Data (Book)
+  + B003 | Basis Data Modern (Book)
+  + M001 | Majalah Teknologi Nusantara (Magazine)
+  + M002 | Majalah Sains Populer (Magazine)
+
+  Berhasil menambahkan 5 item.
+
+------------------------------------------------------------------------------------------------------------
+2. MENAMPILKAN KATALOG ITEM
+------------------------------------------------------------------------------------------------------------
+
+  SELURUH KOLEKSI - Perpustakaan Mini Dina
+  ----------------------------------------------------------------------------------------------------
+  1. [BUKU] B001 | Python untuk Pemula | Andi Wijaya | 320 hlm | 2023 | Tersedia
+  2. [BUKU] B002 | Algoritma dan Struktur Data | Rina Kusuma | 450 hlm | 2022 | Tersedia
+  3. [BUKU] B003 | Basis Data Modern | Dewi Lestari | 380 hlm | 2024 | Tersedia
+  4. [MAJALAH] M001 | Majalah Teknologi Nusantara | Edisi 12 | Media Nusa | 2024 | Tersedia
+  5. [MAJALAH] M002 | Majalah Sains Populer | Edisi 8 | Sains Ceria | 2023 | Tersedia
+  ----------------------------------------------------------------------------------------------------
+  Total: 5 item ditampilkan | 5 tersedia dari 5 item.
+
+------------------------------------------------------------------------------------------------------------
+3. MENCARI ITEM BERDASARKAN JUDUL ATAU ID
+------------------------------------------------------------------------------------------------------------
+
+  Pencarian dengan kata kunci 'python': 1 hasil
+    -> [BUKU] B001 | Python untuk Pemula | Andi Wijaya | 320 hlm | 2023 | Tersedia
+
+  Pencarian dengan kata kunci 'B003': 1 hasil
+    -> [BUKU] B003 | Basis Data Modern | Dewi Lestari | 380 hlm | 2024 | Tersedia
+
+  Pencarian dengan kata kunci 'majalah': 2 hasil
+    -> [MAJALAH] M001 | Majalah Teknologi Nusantara | Edisi 12 | Media Nusa | 2024 | Tersedia
+    -> [MAJALAH] M002 | Majalah Sains Populer | Edisi 8 | Sains Ceria | 2023 | Tersedia
+
+  Pencarian dengan kata kunci 'fisika kuantum': 0 hasil
+    (Item tidak ditemukan.)
+
+------------------------------------------------------------------------------------------------------------
+4. STATUS KETERSEDIAAN DAN PEMINJAMAN
+------------------------------------------------------------------------------------------------------------
+
+  DAFTAR ANGGOTA - Perpustakaan Mini Dina
+  ----------------------------------------------------------------------------------------------------
+  1. [ANGGOTA] M001 | Rina Kusuma | Kelas: IF-2A | Status: Aktif | Pinjaman: 0/3
+  2. [ANGGOTA] M002 | Fajar Nugroho | Kelas: IF-2B | Status: Aktif | Pinjaman: 0/3
+  ----------------------------------------------------------------------------------------------------
+
+  Status awal B002: Tersedia
+  Rina Kusuma meminjam 'Algoritma dan Struktur Data'.
+  Status B002 sekarang: Dipinjam | Peminjam: Rina Kusuma
+
+  ITEM YANG TERSEDIA - Perpustakaan Mini Dina
+  ----------------------------------------------------------------------------------------------------
+  1. [BUKU] B001 | Python untuk Pemula | Andi Wijaya | 320 hlm | 2023 | Tersedia
+  2. [BUKU] B003 | Basis Data Modern | Dewi Lestari | 380 hlm | 2024 | Tersedia
+  3. [MAJALAH] M001 | Majalah Teknologi Nusantara | Edisi 12 | Media Nusa | 2024 | Tersedia
+  4. [MAJALAH] M002 | Majalah Sains Populer | Edisi 8 | Sains Ceria | 2023 | Tersedia
+  ----------------------------------------------------------------------------------------------------
+  Total: 4 item ditampilkan | 4 tersedia dari 5 item.
+
+------------------------------------------------------------------------------------------------------------
+5. PENGEMBALIAN ITEM DAN PERHITUNGAN DENDA
+------------------------------------------------------------------------------------------------------------
+  B002 dikembalikan dengan keterlambatan 3 hari.
+  Denda buku (Rp1.000/hari) : Rp3.000
+  Status B002 setelah dikembalikan: Tersedia
+  Pinjaman aktif Rina Kusuma: 0 item
+
+------------------------------------------------------------------------------------------------------------
+6. DEMONSTRASI POLYMORPHISM
+------------------------------------------------------------------------------------------------------------
+  Method get_detail() dan hitung_denda() dipanggil pada objek
+  Book dan Magazine melalui tipe LibraryItem yang sama.
+
+  [BUKU] B001 | Python untuk Pemula | Andi Wijaya | 320 hlm | 2023 | Tersedia
+      -> Denda 2 hari: Rp2.000
+  [BUKU] B002 | Algoritma dan Struktur Data | Rina Kusuma | 450 hlm | 2022 | Tersedia
+      -> Denda 2 hari: Rp2.000
+  [BUKU] B003 | Basis Data Modern | Dewi Lestari | 380 hlm | 2024 | Tersedia
+      -> Denda 2 hari: Rp2.000
+  [MAJALAH] M001 | Majalah Teknologi Nusantara | Edisi 12 | Media Nusa | 2024 | Tersedia
+      -> Denda 2 hari: Rp1.000
+  [MAJALAH] M002 | Majalah Sains Populer | Edisi 8 | Sains Ceria | 2023 | Tersedia
+      -> Denda 2 hari: Rp1.000
+
+------------------------------------------------------------------------------------------------------------
+7. DEMONSTRASI ENCAPSULATION
+------------------------------------------------------------------------------------------------------------
+  ID item diakses lewat property      : B002
+  Status dipinjam lewat property      : False
+  Jumlah item lewat property          : 5
+  Akses langsung __koleksi ditolak -> data terlindungi.
+
+------------------------------------------------------------------------------------------------------------
+8. VALIDASI DATA
+------------------------------------------------------------------------------------------------------------
+  [VALID] Item dengan ID 'B001' sudah ada.
+  [INFO]  B002 dipinjam kembali oleh Rina Kusuma untuk uji validasi.
+  [VALID] Item 'Algoritma dan Struktur Data' sedang dipinjam oleh Rina Kusuma.
+
+------------------------------------------------------------------------------------------------------------
+9. DEMONSTRASI ABSTRACT CLASS
+------------------------------------------------------------------------------------------------------------
+  LibraryItem tidak dapat dibuat langsung karena abstract class.
+  Objek harus dibuat dari subclass konkret: Book atau Magazine.
+
+============================================================================================================
+                                     SELURUH FITUR BERHASIL DIJALANKAN                                      
+============================================================================================================

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Terminal - Sistem Manajemen Perpustakaan</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0f172a; }
+  body { padding: 26px; font-family: Consolas, "Cascadia Mono", "Courier New", monospace; }
+  .terminal {
+    width: 1150px;
+    margin: 0 auto;
+    background: #0b1220;
+    border: 1px solid #26344d;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  }
+  .titlebar {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 16px;
+    background: linear-gradient(#1e293b, #162033);
+    border-bottom: 1px solid #26344d;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .red { background: #ff5f57; }
+  .yellow { background: #febc2e; }
+  .green { background: #28c840; }
+  .title {
+    margin-left: 12px;
+    color: #94a3b8;
+    font-size: 12.5px;
+    letter-spacing: 0.2px;
+  }
+  .prompt {
+    padding: 15px 24px 0;
+    color: #93c5fd;
+    font-size: 13.5px;
+  }
+  .prompt .path { color: #fbbf24; }
+  pre {
+    margin: 0;
+    padding: 10px 24px 20px;
+    color: #dbeafe;
+    font-size: 13.4px;
+    line-height: 1.38;
+    white-space: pre;
+    overflow: hidden;
+  }
+  .prompt-akhir { padding: 0 24px 18px; color: #93c5fd; font-size: 13.5px; }
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: #e2e8f0;
+    vertical-align: -3px;
+  }
+</style>
+</head>
+<body>
+<div class="terminal">
+  <div class="titlebar">
+    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+    <span class="title">dinaolivia_124140213_pertemuan5\tugas_perpustakaan &mdash; python main.py</span>
+  </div>
+  <div class="prompt"><span class="path">PS D:\PraktikumPaw\dinaolivia_124140213_pertemuan5\tugas_perpustakaan&gt;</span> python main.py</div>
+  <pre>============================================================================================================
+                                  SISTEM MANAJEMEN PERPUSTAKAAN SEDERHANA                                   
+============================================================================================================
+  Nama : Dina Olivia
+  NIM  : 124140213
+
+------------------------------------------------------------------------------------------------------------
+1. MENAMBAHKAN ITEM KE PERPUSTAKAAN
+------------------------------------------------------------------------------------------------------------
+  + B001 | Python untuk Pemula (Book)
+  + B002 | Algoritma dan Struktur Data (Book)
+  + B003 | Basis Data Modern (Book)
+  + M001 | Majalah Teknologi Nusantara (Magazine)
+  + M002 | Majalah Sains Populer (Magazine)
+
+  Berhasil menambahkan 5 item.
+
+------------------------------------------------------------------------------------------------------------
+2. MENAMPILKAN KATALOG ITEM
+------------------------------------------------------------------------------------------------------------
+
+  SELURUH KOLEKSI - Perpustakaan Mini Dina
+  ----------------------------------------------------------------------------------------------------
+  1. [BUKU] B001 | Python untuk Pemula | Andi Wijaya | 320 hlm | 2023 | Tersedia
+  2. [BUKU] B002 | Algoritma dan Struktur Data | Rina Kusuma | 450 hlm | 2022 | Tersedia
+  3. [BUKU] B003 | Basis Data Modern | Dewi Lestari | 380 hlm | 2024 | Tersedia
+  4. [MAJALAH] M001 | Majalah Teknologi Nusantara | Edisi 12 | Media Nusa | 2024 | Tersedia
+  5. [MAJALAH] M002 | Majalah Sains Populer | Edisi 8 | Sains Ceria | 2023 | Tersedia
+  ----------------------------------------------------------------------------------------------------
+  Total: 5 item ditampilkan | 5 tersedia dari 5 item.
+
+------------------------------------------------------------------------------------------------------------
+3. MENCARI ITEM BERDASARKAN JUDUL ATAU ID
+------------------------------------------------------------------------------------------------------------
+
+  Pencarian dengan kata kunci &#x27;python&#x27;: 1 hasil
+    -&gt; [BUKU] B001 | Python untuk Pemula | Andi Wijaya | 320 hlm | 2023 | Tersedia
+
+  Pencarian dengan kata kunci &#x27;B003&#x27;: 1 hasil
+    -&gt; [BUKU] B003 | Basis Data Modern | Dewi Lestari | 380 hlm | 2024 | Tersedia
+
+  Pencarian dengan kata kunci &#x27;majalah&#x27;: 2 hasil
+    -&gt; [MAJALAH] M001 | Majalah Teknologi Nusantara | Edisi 12 | Media Nusa | 2024 | Tersedia
+    -&gt; [MAJALAH] M002 | Majalah Sains Populer | Edisi 8 | Sains Ceria | 2023 | Tersedia
+
+  Pencarian dengan kata kunci &#x27;fisika kuantum&#x27;: 0 hasil
+    (Item tidak ditemukan.)
+
+------------------------------------------------------------------------------------------------------------</pre>
+  <div class="prompt-akhir"><span class="path">PS D:\PraktikumPaw\dinaolivia_124140213_pertemuan5\tugas_perpustakaan&gt;</span> <span class="cursor"></span></div>
+</div>
+</body>
+</html>
